@@ -218,13 +218,7 @@ class RubiksState(object):
         n = RubiksState(self.tlf, nblf, self.trf, nbrf, self.tlb, nblb, self.trb, nbrb)
         #tlf, blf, trf, brf, tlb, blb, trb, brb, moves
         return n
-    def D2(self):
-        """ BLF to BRB, BRB to BLF, BRF to BLB, BLB to BRF """
-        # Edit here
-        
-        n = RubiksState(self.tlf, nblf, self.trf, nbrf, self.tlb, nblb, self.trb, nbrb)
-        #tlf, blf, trf, brf, tlb, blb, trb, brb, moves
-        return n
+ 
     def Dinv(self):
         """ BLF to BLB, BLB to BRB, BRB to BRF, BRF to BLF """
         nblf, nblb, nbrf, nbrb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
@@ -237,7 +231,14 @@ class RubiksState(object):
         n = RubiksState(self.tlf, nblf, self.trf, nbrf, self.tlb, nblb, self.trb, nbrb)
         #tlf, blf, trf, brf, tlb, blb, trb, brb, moves
         return n
-# From here
+        
+    def D2(self):
+        """ BLF to BRB, BRB to BLF, BRF to BLB, BLB to BRF """
+        nbrb, nblf, nblb, nbrf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
+        tblf, tbrb, tbrf, tbrb = self.blf, self.brb, self.brf, self.brb
+        
+        n = RubiksState(self.tlf, nblf, self.trf, nbrf, self.tlb, nblb, self.trb, nbrb)
+        return n
     def F(self):
         """ TLF to BLF, BLF to BRF, BRF to TRF, TRF to TLF """
         ntlf, nblf, ntrf, nbrf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
