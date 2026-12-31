@@ -1,14 +1,12 @@
-#pylint:disable=E0602
 from collections import deque
 """ Charles Thomas Wallace Truscott
 (Computational Thinking with Python MITx, Using Python for Research Harvard T.H. Chan School of Medicine)
 
 I love you Dad Mark William Watters
 
-Christmas Eve, December 24th 2026
+New Year's Day, 1st of January 2027
 
-Studying a Diploma of Computer Science with SAE College in 2027
-
+Studying a Diploma of Computer Science with SAE College in 2027, very excited :)
 Reduced from exponential time to theta V + E
 
 """
@@ -68,7 +66,12 @@ class RubiksState(object):
 
 		(L2)
 			 """
-        # Edit here
+        nblb, ntlf, ntlb, nblf = [] * 3, [] * 3, [] * 3, [] * 3
+        ttlf, tblb, tblf, ttlb = self.tlf, self.blb, self.blf, self.tlb
+        nblb[0], nblb[1], nblb[2] = ttlf[0], ttlf[1], ttlf[2]
+        ntlf[0], ntlf[1], ntlf[2] = ttlb[0], ttlb[1], ttlb[2]
+        ntlb[0], ntlb[1], ntlb[2] = tblf[0], tblf[1], tblf[2]
+        nblf[0], nblf[1], nblf[2] = ttlb[0], ttlb[1], ttlb[2]
         
         n = RubiksState(ntlf, nblf, self.trf.copy(), self.brf.copy(), ntlb, nblb, self.trb.copy(), self.brb.copy())
         return n
@@ -299,7 +302,7 @@ class RubiksState(object):
 
 
 INVERSE_MOVES = {
-    "L": "Linv", "Linv": "L",
+    "L": "Linv", "Linv": "L", "L2": "L2",
     "R": "Rinv", "Rinv": "R",
     "U": "Uinv", "Uinv": "U",
     "D": "Dinv", "Dinv": "D",
