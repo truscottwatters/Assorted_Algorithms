@@ -66,7 +66,7 @@ class RubiksState(object):
 
 		(L2)
 			 """
-        nblb, ntlf, ntlb, nblf = [] * 3, [] * 3, [] * 3, [] * 3
+        nblb, ntlf, ntlb, nblf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         ttlf, tblb, tblf, ttlb = self.tlf, self.blb, self.blf, self.tlb
         nblb[0], nblb[1], nblb[2] = ttlf[0], ttlf[1], ttlf[2]
         ntlf[0], ntlf[1], ntlf[2] = ttlb[0], ttlb[1], ttlb[2]
@@ -125,10 +125,10 @@ class RubiksState(object):
 		BRF -> TRB
 		TRB -> BRF
 		(R2)  """
-		# Edit here
-		
+        nbrb, ntrf, ntrb, nbrf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
+        tbrb, ttrf, ttrb, tbrf = self.blb, self.trf, self.trb, self.brf
+        
         n = RubiksState(self.tlf.copy(), self.blf.copy(), ntrf, nbrf, self.tlb.copy(), self.blb.copy(), ntrb, nbrb)
-                #tlf, blf, trf, brf, tlb, blb, trb, brb, moves
         return n
     def Rinv(self):
         """ Correcting move: counter-clockwise rotation
