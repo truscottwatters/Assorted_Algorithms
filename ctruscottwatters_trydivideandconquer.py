@@ -32,14 +32,14 @@ class RubiksState(object):
         self.orientation = [self.front_face, self.left_face, self.right_face, self.back_face, self.up_face, self.down_face]
 
     def L(self):
-        """ Correcting move: clockwise rotation
+        """
 
 		TLB -> TLF
 		TLF -> BLF
 		BLF -> BLB
-		BLB -> TLB
-
-		(L)  """
+		BLB -> TLB 
+		
+		    """
         ntlf, nblf, ntlb, nblb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         ttlf, tblf, ttlb, tblb = self.tlf, self.blf, self.tlb, self.blb
         ntlf[0], ntlf[1], ntlf[2] = ttlb[2], ttlb[1], ttlb[0]
@@ -53,14 +53,13 @@ class RubiksState(object):
 
 
     def L2(self):
-        """ Correcting move: clockwise rotation
+        """ 
 
 		TLF -> BLB
 		BLB -> TLF
 		BLF -> TLB
 		TLB -> BLF
-
-		(L2)
+		
 			 """
         nblb, ntlf, ntlb, nblf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         ttlf, tblb, tblf, ttlb = self.tlf, self.blb, self.blf, self.tlb
@@ -75,14 +74,12 @@ class RubiksState(object):
 
 
     def Linv(self):
-    	""" Correcting move: counter-clockwise rotation
-
+    	"""
 		TLF -> TLB
 		TLB -> BLB
 		BLB -> BLF
 		BLF -> TLF
 
-		(L inverse)
 		 """
     	ntlf, nblf, ntlb, nblb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
     	ttlf, tblf, ttlb, tblb = self.tlf, self.blf, self.tlb, self.blb
@@ -97,16 +94,12 @@ class RubiksState(object):
 
 
     def R(self):
-        """ Correcting move: clockwise rotation
-
-		Seems to already be in proper form standardised by Rubik's cube guides
-
+        """
 		TRF -> TRB
 		TRB -> BRB
 		BRB -> BRF
 		BRF -> TRF
-
-		(R) """
+		 """
         ttrf, tbrf, ttrb, tbrb = self.trf, self.brf, self.trb, self.brb
         ntrf, nbrf, ntrb, nbrb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         ntrb[2], ntrb[1], ntrb[0] = ttrf[0], ttrf[1], ttrf[2]
@@ -120,15 +113,12 @@ class RubiksState(object):
  
  
     def R2(self):
-        """ Correcting move: clockwise rotation
-
-		Yet again, seems to already be in proper form standardised by Rubik's cube rules. Facing any of the six sides directly, counter-clockwise rotation for inverse, clockwise for all other
-
+        """ 
 		TRF -> BRB
 		BRB -> TRF
 		BRF -> TRB
 		TRB -> BRF
-		(R2)  """
+		  """
         nbrb, ntrf, ntrb, nbrf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         tbrb, ttrf, ttrb, tbrf = self.blb, self.trf, self.trb, self.brf
         
@@ -143,15 +133,12 @@ class RubiksState(object):
 
 
     def Rinv(self):
-        """ Correcting move: counter-clockwise rotation
-
-		Yet again, it seems I had the correct matrix computations for the move at first.
-
+        """ 
 		BRF -> BRB
 		BRB -> TRB
 		TRB -> TRF
 		TRF -> BRF
-		(R inverse) """
+		"""
         ttrf, tbrf, ttrb, tbrb = self.trf, self.brf, self.trb, self.brb
         ntrf, nbrf, ntrb, nbrb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         nbrb[0], nbrb[1], nbrb[2] = tbrf[2], tbrf[1], tbrf[0]
@@ -165,14 +152,12 @@ class RubiksState(object):
 
 
     def U(self):
-    	""" Correcting move: clockwise rotation
-
-
+      	""" 
                 TLF -> TLB
                 TLB -> TRB
                 TRB -> TRF
                 TRF -> TLF
-                (U) """
+          """
     	ntlf, ntlb, ntrf, ntrb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
     	ttlf, ttrf, ttlb, ttrb = self.tlf, self.trf, self.tlb, self.trb
     	ntlb[0], ntlb[2], ntlb[1] = ttlf[0], ttlf[1], ttlf[2]
@@ -186,13 +171,12 @@ class RubiksState(object):
 
 
     def U2(self):
-        """ Correcting move: clockwise rotation
-				Seems these are already in correct form
+        """ 
                 TLF -> TRB
                 TRB -> TLF
                 TRF -> TLB
                 TLB -> TRF
-                (U2) """
+          """
         ntrb, ntlf, ntlb, ntrf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         ttrb, ttlf, ttlb, ttrf = self.trb, self.tlf, self.tlb, self.trb
         ntrb[0], ntrb[1], ntrb[2] = ttlf[0], ttlf[1], ttlf[2]
@@ -206,12 +190,12 @@ class RubiksState(object):
  
  
     def Uinv(self):
-        """ Correcting move: counter-clockwise rotation
+        """
 				TRF -> TRB
 				TRB -> TLB
 				TLB -> TLF
 				TLF - TRF
-                (U inverse) """
+         """
         ntlf, ntlb, ntrf, ntrb = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         ttlf, ttrf, ttlb, ttrb = self.tlf, self.trf, self.tlb, self.trb
         ntrb[0], ntrb[2], ntrb[1] = ttrf[0], ttrf[1], ttrf[2]
