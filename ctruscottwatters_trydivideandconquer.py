@@ -307,6 +307,17 @@ INVERSE_MOVES = {
     "B": "Binv", "Binv": "B",
 }
 
+#INVERSE_MOVES = {
+#    "L": "Linv", "Linv": "L", "L2": "L2",
+#    "R": "Rinv", "Rinv": "R", "R2": "R2",
+#    "U": "Uinv", "Uinv": "U", "U2": "U2",
+#    "D": "Dinv", "Dinv": "D", "D2": "D2",
+#    "F": "Finv", "Finv": "F", "F2": "F2",
+#    "B": "Binv", "Binv": "B", "B2": "B2",
+#} 
+
+#Implement the L2, R2, U2, D2, F2, B2 in due coudse
+
 def state_key(state: RubiksState) -> tuple:
     
     return (
