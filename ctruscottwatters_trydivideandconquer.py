@@ -128,6 +128,11 @@ class RubiksState(object):
         nbrb, ntrf, ntrb, nbrf = [0] * 3, [0] * 3, [0] * 3, [0] * 3
         tbrb, ttrf, ttrb, tbrf = self.blb, self.trf, self.trb, self.brf
         
+        nbrb[0], nbrb[1], nbrb[2] = ntrf[0], ntrf[1], ntrf[2]
+        ntrf[0], ntrf[1], ntrf[2] = tbrb[0], tbrb[1], tbrb[2]
+        ntrb[0], ntrb[1], ntrb[2] = tbrf[0], tbrf[1], tbrf[2]
+        nbrf[0], nbrf[1], nbrf[2] = ttrb[0], ttrb[1], ttrb[2]
+        
         n = RubiksState(self.tlf.copy(), self.blf.copy(), ntrf, nbrf, self.tlb.copy(), self.blb.copy(), ntrb, nbrb)
         return n
     def Rinv(self):
@@ -303,7 +308,7 @@ class RubiksState(object):
 
 INVERSE_MOVES = {
     "L": "Linv", "Linv": "L", "L2": "L2",
-    "R": "Rinv", "Rinv": "R",
+    "R": "Rinv", "Rinv": "R", "R2": "R2",
     "U": "Uinv", "Uinv": "U",
     "D": "Dinv", "Dinv": "D",
     "F": "Finv", "Finv": "F",
