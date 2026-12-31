@@ -331,6 +331,7 @@ def solve_2x2(start: RubiksState, solved: RubiksState) -> list[str]:
         for _ in range(len(forward_q)):
             curr = forward_q.popleft()
             curr_path = forward_visited[state_key(curr)]
+#            print(curr.orientation)
             for move_name in INVERSE_MOVES:
                 nxt = getattr(curr, move_name)()
                 key = state_key(nxt)
@@ -345,6 +346,7 @@ def solve_2x2(start: RubiksState, solved: RubiksState) -> list[str]:
         for _ in range(len(backward_q)):
             curr = backward_q.popleft()
             curr_path = backward_visited[state_key(curr)]
+#            print(curr.orientation)
             for move_name in INVERSE_MOVES:
                 nxt = getattr(curr, move_name)()
                 key = state_key(nxt)
@@ -363,7 +365,7 @@ def input_faces():
 	tlb, blb =  ["", "", ""],  ["", "", ""]
 	trb, brb =  ["", "", ""],  ["", "", ""]
 	print("W for White, O for Orange, G for Green, R for Red, B for Blue, Y for Yellow")
-	tlf[2], blf[2], trf[2], brf[2] = input("Enter the FRONT face: ").split(" ")
+	tlf[2], trf[2], blf[2], brf[2] = input("Enter the FRONT face: ").split(" ")
 	tlb[1], tlf[1], blb[1], blf[1] = input("Enter the LEFT face: ").split(" ")
 	trf[1], trb[1], brf[1], brb[1] = input("Enter the RIGHT face: ").split(" ")
 	trb[2], tlb[2], brb[2], blb[2] = input("Enter the BACK face: ").split(" ")
