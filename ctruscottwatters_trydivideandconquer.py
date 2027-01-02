@@ -333,12 +333,12 @@ class RubiksState(object):
     
 
 INVERSE_MOVES = {
-    "L": "Linv", "Linv": "L", "L2": "L2",
-    "R": "Rinv", "Rinv": "R", "R2": "R2",
-    "U": "Uinv", "Uinv": "U", "U2": "U2", 
-    "D": "Dinv", "Dinv": "D", "D2": "D2",
-    "F": "Finv", "Finv": "F", "F2": "F2",
-    "B": "Binv", "Binv": "B", "B2": "B2"
+    "L": "Linv", "Linv": "L", 
+    "R": "Rinv", "Rinv": "R", 
+    "U": "Uinv", "Uinv": "U", 
+    "D": "Dinv", "Dinv": "D", 
+    "F": "Finv", "Finv": "F", 
+    "B": "Binv", "Binv": "B", 
 }
 
 #INVERSE_MOVES = {
